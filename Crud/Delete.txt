@@ -1,0 +1,7 @@
+-- ExcluirItenPedido
+DELETE FROM item_pedido
+WHERE id_item = ;
+
+-- ExcluirCliente (só funciona tiver pedido,ou usar ON DELETE CASCADE)
+DELETE FROM cliente
+WHERE id_cliente = ;

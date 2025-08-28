@@ -1,0 +1,9 @@
+-- MudarStatusPedido
+UPDATE pedido
+SET status_pedido = ''
+WHERE id_pedido = ;
+
+-- AlterarPrecoProduto
+UPDATE preco
+SET preco_produto = 
+WHERE id_produto = ;

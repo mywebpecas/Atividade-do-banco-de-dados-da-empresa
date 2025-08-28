@@ -1,0 +1,59 @@
+-- CLIENTES
+CREATE TABLE cliente (
+    id_cliente SERIAL PRIMARY KEY,
+    nome_cliente VARCHAR(100) NOT NULL,
+    cpf_cliente CHAR(11) UNIQUE NOT NULL
+);
+
+-- TEL CLIENTE
+CREATE TABLE telefone_cliente (
+    id_telefone SERIAL PRIMARY KEY,
+    id_cliente INT REFERENCES cliente(id_cliente),
+    numero_telefone VARCHAR(20) NOT NULL
+);
+
+-- END CLIENTE
+CREATE TABLE endereco_cliente (
+    id_endereco SERIAL PRIMARY KEY,
+    id_cliente INT REFERENCES cliente(id_cliente),
+    rua_endereco VARCHAR(100),
+    numero_endereco VARCHAR(10),
+    cidade_endereco VARCHAR(50),
+    estado_endereco VARCHAR(50),
+    cep_endereco VARCHAR(10)
+);
+
+-- PROD
+CREATE TABLE produto (
+    id_produto SERIAL PRIMARY KEY,
+    nome_produto VARCHAR(100) NOT NULL,
+    descricao_produto TEXT,
+    estoque_produto INT NOT NULL
+);
+
+-- PREÇOS W/ PROMO
+CREATE TABLE preco (
+    id_preco SERIAL PRIMARY KEY,
+    id_produto INT REFERENCES produto(id_produto),
+    preco_produto DECIMAL(10,2) NOT NULL,
+    preco_produto_promocional DECIMAL(10,2)
+);
+
+-- PED
+CREATE TABLE pedido (
+    id_pedido SERIAL PRIMARY KEY,
+    id_cliente INT REFERENCES cliente(id_cliente),
+    data_pedido DATE NOT NULL,
+    status_pedido VARCHAR(20) DEFAULT 'Em aberto'
+);
+
+-- ITENS DO PED CLIENTE
+CREATE TABLE item_pedido (
+    id_item SERIAL PRIMARY KEY,
+    id_pedido INT REFERENCES pedido(id_pedido),
+    id_produto INT REFERENCES produto(id_produto),
+    id_preco INT REFERENCES preco(id_preco),
+    quantidade_item INT NOT NULL,
+    preco_produto DECIMAL(10,2) NOT NULL,
+    preco_total DECIMAL(10,2) GENERATED ALWAYS AS (quantidade_item * preco_produto) STORED
+);

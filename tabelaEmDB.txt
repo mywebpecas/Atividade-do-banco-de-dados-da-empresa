@@ -1,0 +1,59 @@
+Table cliente {
+  id_cliente integer [pk, increment]
+  nome_cliente varchar(200)
+  cpf_cliente varchar(11) [unique]
+}
+
+Table telefone_cliente {
+  id_telefone integer [pk, increment]
+  id_cliente integer 
+  numero_telefone varchar(15)
+}
+Table endereco_cliente {
+  id_endereco integer [pk, increment]
+  id_cliente integer 
+  rua_endereco varchar(200)
+  numero_endereco integer
+  cidade_endereco varchar(32)
+  estado_endereco varchar(19)
+  cep_endereco varchar(8)
+}
+
+Table pedido {
+  id_pedido integer [pk, increment]
+  id_cliente integer 
+  data_pedido date
+  status_pedido varchar(100) // atributo destacado (laranja)
+  
+}
+
+Table item_pedido {
+  id_item integer [pk, increment]
+  id_pedido integer
+  id_produto integer
+  id_preco integer
+  quantidade_item integer
+  preco_produto decimal(10,2)
+  preco_total decimal(10,2) // atributo destacado (laranja)
+}
+
+Table produto {
+  id_produto integer [pk, increment]
+  nome_produto varchar(200)
+  descricao_produto text
+  estoque_produto integer
+}
+Table preco {
+  id_preco integer [PK, increment]
+  id_produto integer
+  preco_produto decimal (10,2)
+  preco_produto_promocional decimal (10,2) // atributo destacado (laranja)
+}
+
+Ref: cliente.id_cliente < pedido.id_cliente         
+Ref: cliente.id_cliente < endereco_cliente.id_cliente 
+Ref: cliente.id_cliente < telefone_cliente.id_cliente 
+Ref: pedido.id_pedido < item_pedido.id_pedido   
+Ref: produto.id_produto < item_pedido.id_produto 
+Ref: produto.id_produto < preco.id_produto
+Ref: preco.id_preco < item_pedido.id_preco
